@@ -41,7 +41,9 @@ def create_first_block
 	instance_variable_set( "@b#{i}", 
 												 Block.first( 
 													{ from: "Dutchgrown", to: "Vincent", what: "Tulip Bloemendaal Sunset", qty: 10 },
-													{ from: "Keukenhof", to: "Anne", what: "Tulip Semper Augustus", qty: 7 } )
+													{ from: "Keukenhof", to: "Anne", what: "Tulip Semper Augustus", qty: 7 },
+													{ from: "Lizzy", to: "Del Rey", what: "White Feather Hawk Tail Deer Hunter", qty: 6 },
+													 )
 											 )
 	LEDGER << @b0
 	pp @b0
@@ -54,7 +56,7 @@ end
 def add_block
 	i = 1
 	loop do
-		instance_variable_set("@b#{i}", Block.next( (instance_variable_get("@b#{i-1}")), get_transactions_data))
+		instance_variable_set("@b#{i}", Block.next( (instance_variable_get("@b#{i-1}")), get_transactions_data, $miner_name))
 		LEDGER << instance_variable_get("@b#{i}")
 		p "============================"
 		pp instance_variable_get("@b#{i}")
@@ -72,11 +74,14 @@ def launcher
 	puts "This program was created by Anthony Amar for and educationnal purpose"
 	puts ""
 	sleep 1.5
+	puts "Introduzca su nombre: "
+	$miner_name = gets.chomp
+	sleep 1.5
 	puts "Wait for the genesis (the first block of the blockchain)"
 	puts ""
 	for i in 1..10
 		print "."
-		sleep 0.5
+		sleep 0.1
 		break if i == 10
 	end
 	puts "" 

@@ -1,3 +1,5 @@
+require 'date'
+
 def get_transactions_data
 
 	transactions_block ||= []
@@ -16,9 +18,9 @@ def get_transactions_data
 		puts "" 
 		puts "Who do you want to send it to ?"
 		to 	 = gets.chomp
+		dte = Date.today
 
-		transaction = Hash[from: "#{from}", to: "#{to}", 
-											 what: "#{what}", qty: "#{qty}"]
+		transaction = Hash[from: "#{from}", to: "#{to}", what: "#{what}", qty: "#{qty}", dte: "#{dte}"]
 		transactions_block << transaction
 
 		puts "" 
